@@ -1,5 +1,5 @@
 export interface Facility {
-  facility_id: number;
+  id: number;
   name: string;
 }
 

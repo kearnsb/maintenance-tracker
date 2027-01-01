@@ -4,6 +4,7 @@ import { UpdateWorkRequestDto } from './dto/update-work-request.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { WorkRequest } from './entities/work-request.entity.js';
+import { FilterWorkRequestsDto } from './dto/filter-work-requests.dto.js';
 
 @Injectable()
 export class WorkRequestsService {
@@ -22,8 +23,33 @@ export class WorkRequestsService {
     return this.workrequestsRepository.save(workRequest);
   }
 
-  async findAll(): Promise<WorkRequest[]> {
-    return await this.workrequestsRepository.find();
+  async findAll(dto: FilterWorkRequestsDto) {
+    const { facility_id, status, sortBy, sortOrder = 'DESC', page = 1, limit = 25} = dto;
+
+    const query = this.workrequestsRepository.createQueryBuilder('work_request');
+
+    if(facility_id) {
+      query.andWhere('work_request.facility_id = :facility_id', { facility_id });
+    }
+
+    if(status) {
+      query.andWhere('work_request.status = :status', { status: status });
+    }
+
+   
+    query.orderBy(`work_request.${sortBy}`, sortOrder);
+
+    query.skip((page - 1) * limit).take(limit);
+
+    const [data, total] = await query.getManyAndCount();
+    
+    return {
+      data,
+      meta: {
+        total,
+        page,
+        limit,
+      }};
   }
 
   async findOpenRequestsByFacilityId(facility_id: number): Promise<WorkRequest[]> {

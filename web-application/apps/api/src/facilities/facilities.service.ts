@@ -24,7 +24,7 @@ export class FacilitiesService {
   }
 
   findOne(id: number) {
-    return this.facilitiesRepository.findOneBy({ facility_id: id });
+    return this.facilitiesRepository.findOneBy({ id: id });
   }
   
   async update(
@@ -32,7 +32,7 @@ export class FacilitiesService {
     updateFacilityDto: UpdateFacilityDto
   ): Promise<Facility> {
     const facility_res = await this.facilitiesRepository.preload({
-      facility_id : id ,
+      id : id ,
       ...updateFacilityDto,
     });
 

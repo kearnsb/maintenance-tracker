@@ -1,5 +1,5 @@
 export interface Facility {
-    facility_id: number;
+    id: number;
     name: string;
 }
 export declare const MaintenanceStatus: {
@@ -12,6 +12,7 @@ export interface WorkRequest {
     facility_id: number;
     employee_id: number;
     status: string;
+    description: string;
     created_at: Date;
     completed_at: Date | null;
 }

@@ -1,7 +1,8 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
 import { WorkRequestsService } from './work-requests.service.js';
 import { CreateWorkRequestDto } from './dto/create-work-request.dto.js';
 import { UpdateWorkRequestDto } from './dto/update-work-request.dto.js';
+import { FilterWorkRequestsDto } from './dto/filter-work-requests.dto.js';
 
 @Controller('work-requests')
 export class WorkRequestsController {
@@ -13,8 +14,8 @@ export class WorkRequestsController {
   }
 
   @Get()
-  findAll() {
-    return this.workRequestsService.findAll();
+  findAll(@Query() filterDto: FilterWorkRequestsDto) {
+    return this.workRequestsService.findAll(filterDto);
   }
 
   @Get('facility/:facility_id')

@@ -9,6 +9,7 @@ import { WorkRequestsModule } from './work-requests/work-requests.module.js';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
+      envFilePath: [ '../../.env'],
     }),
 
     TypeOrmModule.forRootAsync({

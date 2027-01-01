@@ -9,11 +9,23 @@ import type { Facility } from '@maintenance-tracker/shared-types';
 import FacilityForm from './FacilityForm';
 import type { FormFieldValue, FacilityFormState } from './FacilityForm';
 import PageContainer from './PageContainer';
+import { useQueryClient, useMutation } from '@tanstack/react-query';
+
 
 
 const INITIAL_FORM_VALUES: Partial<FacilityFormState['values']> = {
   name: '',
 };
+
+const queryClient = useQueryClient();
+  
+const { mutateAsync } = useMutation({
+  mutationFn: createFacility,
+  onSuccess: () => {
+    // Invalidate and refetch the 'facilities' list so the UI updates
+    queryClient.invalidateQueries({ queryKey: ['facilities'] });
+  },
+});
 
 export default function FacilityCreate() {
   const navigate = useNavigate();
@@ -83,7 +95,8 @@ export default function FacilityCreate() {
     setFormErrors({});
 
     try {
-      await createFacility(formValues as Omit<Facility, 'id'>);
+      //await createFacility(formValues as Omit<Facility, 'id'>);
+      await mutateAsync(formValues);
       notifications.show('Facility created successfully.', {
         severity: 'success',
         autoHideDuration: 3000,

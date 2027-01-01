@@ -8,10 +8,6 @@ import TextField from '@mui/material/TextField';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { useNavigate } from 'react-router';
 import type { Facility } from '@maintenance-tracker/shared-types';
-import { useQueryClient, useMutation } from '@tanstack/react-query';
-import {
-  createFacility
-} from '../data/facilities';
 
 export interface FacilityFormState {
   values: Partial<Omit<Facility, 'id'>>;
@@ -49,15 +45,7 @@ export default function FacilityForm(props: FacilityFormProps) {
 
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
-  const queryClient = useQueryClient();
   
-  const { mutateAsync } = useMutation({
-    mutationFn: createFacility,
-    onSuccess: () => {
-      // Invalidate and refetch the 'facilities' list so the UI updates
-      queryClient.invalidateQueries({ queryKey: ['facilities'] });
-    },
-  });
 
   const handleSubmit = React.useCallback(
     async (event: React.SubmitEvent<HTMLFormElement>) => {
@@ -65,8 +53,7 @@ export default function FacilityForm(props: FacilityFormProps) {
 
       setIsSubmitting(true);
       try {
-        //await onSubmit(formValues);
-        await mutateAsync(formValues);
+        await onSubmit(formValues);
       } finally {
         setIsSubmitting(false);
       }

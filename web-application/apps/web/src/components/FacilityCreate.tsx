@@ -17,15 +17,6 @@ const INITIAL_FORM_VALUES: Partial<FacilityFormState['values']> = {
   name: '',
 };
 
-const queryClient = useQueryClient();
-  
-const { mutateAsync } = useMutation({
-  mutationFn: createFacility,
-  onSuccess: () => {
-    // Invalidate and refetch the 'facilities' list so the UI updates
-    queryClient.invalidateQueries({ queryKey: ['facilities'] });
-  },
-});
 
 export default function FacilityCreate() {
   const navigate = useNavigate();
@@ -39,9 +30,16 @@ export default function FacilityCreate() {
   const formValues = formState.values;
   const formErrors = formState.errors;
 
+  const queryClient = useQueryClient();
   
+  const { mutateAsync } = useMutation({
+    mutationFn: createFacility,
+    onSuccess: () => {
+    // Invalidate and refetch the 'facilities' list so the UI updates
+    queryClient.invalidateQueries({ queryKey: ['facilities'] });
+    },
+  });
   
-
   const setFormValues = React.useCallback(
     (newFormValues: Partial<FacilityFormState['values']>) => {
       setFormState((previousState) => ({

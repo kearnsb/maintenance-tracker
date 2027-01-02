@@ -5,6 +5,7 @@ import EmployeeList from './components/EmployeeList';
 import FacilityList from './components/FacilityList';
 import FacilityShow from './components/FacilityShow';
 import FacilityCreate from './components/FacilityCreate';
+import FacilityEdit from './components/FacilityEdit';
 import EmployeeShow from './components/EmployeeShow';
 import EmployeeCreate from './components/EmployeeCreate';
 import EmployeeEdit from './components/EmployeeEdit';
@@ -49,6 +50,10 @@ const router = createHashRouter([
       {
         path: '/facilities/new',
         Component: FacilityCreate,
+      },
+      {
+        path: '/facilities/:facilityId/edit',
+        Component: FacilityEdit,
       },
       // Fallback route for the example routes in dashboard sidebar items
       {

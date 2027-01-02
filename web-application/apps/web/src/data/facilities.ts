@@ -16,6 +16,22 @@ export const createFacility = async (newFacility: Partial<Facility>): Promise<Fa
   return response.json();
 };
 
+export const updateFacility = async ({ id, updates }: { id: number; updates: Partial<Facility> }): Promise<Facility> => {
+  const response = await fetch(`http://localhost:3000/facilities/${id}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(updates),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to update facility: ${response.statusText}`);
+  }
+
+  return response.json();
+};
+
 export const fetchFacilities = async (): Promise<Facility[]> => {
     const response = await fetch('http://localhost:3000/facilities');
     if (!response.ok) {
